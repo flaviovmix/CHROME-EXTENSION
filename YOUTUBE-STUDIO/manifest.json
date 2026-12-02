@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Studio - Ajustes",
+  "version": "0.3.0",
+  "description": "Monitor flutuante (espectadores e gostei) pra transmissão do YouTube Studio, com fallback de modo foco na aba.",
+  "action": {
+    "default_title": "YouTube Studio - Ajustes",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://studio.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

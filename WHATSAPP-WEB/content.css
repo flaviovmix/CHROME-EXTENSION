@@ -1,0 +1,43 @@
+/* Botão flutuante injetado na página do WhatsApp Web */
+#wa-toggle-list-btn {
+  position: fixed;
+  /* na barra de ícones da lateral esquerda, flutuando (não depende do DOM do WhatsApp).
+     preso à base da página, 140px acima do rodapé */
+  bottom: 140px;
+  left: 12px;
+  z-index: 2147483647;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #54656f;
+  cursor: pointer;
+}
+#wa-toggle-list-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+/* quando a lista está oculta, o ícone fica verde pra sinalizar estado ativo */
+#wa-toggle-list-btn.wa-active {
+  color: #008069;
+}
+
+/* Esconde a coluna inteira da lista de conversas.
+   Dois seletores pro mesmo alvo, por robustez: o data-testid estável do
+   WhatsApp e, como reserva, o pai do #side. */
+html.wa-list-hidden [data-testid="drawer-left"],
+html.wa-list-hidden [data-testid="chatlist-header"],
+html.wa-list-hidden :has(> #side) {
+  display: none !important;
+}
+
+/* Mata o "puxador" de redimensionar que sobra no painel da conversa
+   (o tracinho vertical no meio). É um <div> cujo único filho é um <span>
+   vazio, então mira exatamente nele e não no conteúdo da conversa. */
+html.wa-list-hidden [data-testid="drawer-middle"] > div:has(> span:empty:only-child) {
+  display: none !important;
+}

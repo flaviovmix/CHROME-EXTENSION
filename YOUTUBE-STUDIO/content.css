@@ -1,0 +1,53 @@
+/* Botão flutuante injetado no YouTube Studio (mesmo estilo da extensão do WhatsApp) */
+#yt-chat-toggle-btn {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 20px;
+  background: #c00;
+  color: #fff;
+  font: 600 13px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+#yt-chat-toggle-btn:hover {
+  background: #a00;
+}
+
+/* O esconder/mostrar é feito pelo content.js (modo foco): ele sobe a árvore
+   a partir do quadro ytls-broadcast-metadata e esconde os irmãos de cada
+   nível, deixando só o quadro. Nada de lista fixa de seletores aqui. */
+
+/* O quadro que sobra é grudado no canto superior esquerdo, sem o espaço
+   que vinha do padding/centralização dos containers pais. */
+[data-yt-focus-target="1"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  background: #0f0f0f !important;
+  border-radius: 0 0 12px 0 !important;
+  z-index: 2147483646 !important;
+}
+
+/* Containers que ficaram no caminho: sem largura mínima e sem fundo, pra
+   não segurarem a largura da página nem desenharem um bloco vazio. */
+[data-yt-focus-keep="1"] {
+  min-width: 0 !important;
+  max-width: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Deixa a página encolher até a largura do quadro (sem largura mínima do
+   Studio e sem scroll horizontal). */
+html.yt-focus,
+html.yt-focus body {
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
