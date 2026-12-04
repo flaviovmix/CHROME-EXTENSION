@@ -1,0 +1,49 @@
+/* A largura que ele escolheu arrastando vence a do WhatsApp.
+   Só vale depois do primeiro arrasto; antes, fica a largura original.
+   A coluna gêmea (a que fica atrás do painel) acompanha. */
+html.wa-largura-escolhida [data-wa-painel],
+html.wa-largura-escolhida [data-wa-gemeo-do-painel] {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--wa-largura-do-painel) !important;
+  width: var(--wa-largura-do-painel) !important;
+  min-width: var(--wa-largura-do-painel) !important;
+  max-width: var(--wa-largura-do-painel) !important;
+}
+
+/* A faixa de pegar, em cima da borda direita do painel */
+#wa-puxador-largura {
+  --cor-do-puxador: #008069;
+  position: fixed;
+  z-index: 2147483646;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+}
+#wa-puxador-largura[hidden] {
+  display: none;
+}
+/* a linha verde aparece no meio da faixa ao passar o mouse ou arrastar */
+#wa-puxador-largura::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 3px;
+  background: var(--cor-do-puxador);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#wa-puxador-largura:hover::after,
+#wa-puxador-largura:focus-visible::after,
+html.wa-arrastando-painel #wa-puxador-largura::after {
+  opacity: 1;
+}
+
+/* durante o arrasto, nada de selecionar texto nem trocar o cursor */
+html.wa-arrastando-painel,
+html.wa-arrastando-painel * {
+  user-select: none !important;
+  cursor: col-resize !important;
+}

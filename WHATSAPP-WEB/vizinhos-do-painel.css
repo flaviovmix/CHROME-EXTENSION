@@ -1,0 +1,8 @@
+/* A conversa que não andou junto com o painel ocupa o resto da linha */
+html.wa-largura-escolhida [data-wa-conversa],
+html.wa-painel-animando [data-wa-conversa] {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}

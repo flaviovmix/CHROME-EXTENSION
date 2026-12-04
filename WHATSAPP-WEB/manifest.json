@@ -1,17 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Minha Primeira Extensão",
-  "version": "0.2.0",
-  "description": "Adiciona um botão pra ocultar/mostrar a lista de conversas do WhatsApp Web.",
+  "name": "Painel do WhatsApp",
+  "version": "0.5.0",
+  "description": "Esconde e mostra o painel das pessoas do WhatsApp Web, mantendo a barra de ícones, e deixa arrastar a largura dele.",
   "action": {
-    "default_title": "Minha Primeira Extensão",
+    "default_title": "Painel do WhatsApp",
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
       "matches": ["https://web.whatsapp.com/*"],
-      "js": ["content.js"],
-      "css": ["content.css"],
+      "js": ["painel.js", "puxador-de-largura.js", "sobras-da-borda-antiga.js", "vizinhos-do-painel.js", "animacao-do-painel.js", "content.js"],
+      "css": ["content.css", "puxador-de-largura.css", "sobras-da-borda-antiga.css", "vizinhos-do-painel.css", "animacao-do-painel.css"],
       "run_at": "document_idle"
     }
   ]

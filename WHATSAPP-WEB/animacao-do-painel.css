@@ -1,0 +1,26 @@
+/* Enquanto anima, a largura do painel é a da variável, e a mudança dela
+   desliza. O conteúdo não vaza pro lado nem quebra linha durante o deslize.
+   A coluna gêmea desliza junto. */
+html.wa-painel-animando [data-wa-painel],
+html.wa-painel-animando [data-wa-gemeo-do-painel] {
+  --curva-do-deslize: cubic-bezier(0.2, 0, 0, 1);
+  box-sizing: border-box !important;
+  flex: 0 0 var(--wa-largura-animada) !important;
+  width: var(--wa-largura-animada) !important;
+  min-width: var(--wa-largura-animada) !important;
+  max-width: var(--wa-largura-animada) !important;
+  overflow: hidden !important;
+  transition:
+    flex-basis var(--wa-duracao-da-animacao) var(--curva-do-deslize),
+    width var(--wa-duracao-da-animacao) var(--curva-do-deslize),
+    min-width var(--wa-duracao-da-animacao) var(--curva-do-deslize),
+    max-width var(--wa-duracao-da-animacao) var(--curva-do-deslize) !important;
+}
+
+/* Quem pediu menos movimento no sistema vê o painel abrir e fechar direto */
+@media (prefers-reduced-motion: reduce) {
+  html.wa-painel-animando [data-wa-painel],
+  html.wa-painel-animando [data-wa-gemeo-do-painel] {
+    transition: none !important;
+  }
+}

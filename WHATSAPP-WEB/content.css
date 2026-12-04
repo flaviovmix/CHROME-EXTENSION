@@ -26,18 +26,18 @@
   color: #008069;
 }
 
-/* Esconde a coluna inteira da lista de conversas.
-   Dois seletores pro mesmo alvo, por robustez: o data-testid estável do
-   WhatsApp e, como reserva, o pai do #side. */
-html.wa-list-hidden [data-testid="drawer-left"],
-html.wa-list-hidden [data-testid="chatlist-header"],
-html.wa-list-hidden :has(> #side) {
+/* Esconde só o painel das pessoas; a barra de ícones fica.
+   O atributo data-wa-painel é posto pelo painel.js, que acha a coluna
+   pela posição na tela. */
+html.wa-list-hidden [data-wa-painel],
+html.wa-list-hidden [data-wa-gemeo-do-painel] {
   display: none !important;
 }
 
 /* Mata o "puxador" de redimensionar que sobra no painel da conversa
    (o tracinho vertical no meio). É um <div> cujo único filho é um <span>
    vazio, então mira exatamente nele e não no conteúdo da conversa. */
-html.wa-list-hidden [data-testid="drawer-middle"] > div:has(> span:empty:only-child) {
+html.wa-list-hidden [data-testid="drawer-middle"] > div:has(> span:empty:only-child),
+html.wa-largura-escolhida [data-testid="drawer-middle"] > div:has(> span:empty:only-child) {
   display: none !important;
 }

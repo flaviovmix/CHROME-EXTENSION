@@ -1,0 +1,9 @@
+/* A linha do próprio WhatsApp fica parada onde a borda do painel ficava:
+   some enquanto a largura escolhida (ou a animação, ou o esconder) vale.
+   A coluna gêmea não aparece aqui: ela ganha a largura, o esconder e o
+   deslize nas mesmas regras do painel. */
+html.wa-largura-escolhida [data-wa-puxador-do-whatsapp],
+html.wa-painel-animando [data-wa-puxador-do-whatsapp],
+html.wa-list-hidden [data-wa-puxador-do-whatsapp] {
+  display: none !important;
+}
